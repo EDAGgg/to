@@ -3,16 +3,12 @@
 App to-do in stile liquid glass con widget interattivo (Kotlin, Jetpack Compose, Glance).
 
 ## Come ottenere l'APK (GitHub)
-1. Crea un repository su github.com (anche privato).
-2. Carica TUTTO il contenuto di questa cartella, compresa la cartella nascosta `.github`
-   (da PC: trascina i file nella pagina "uploading an existing file").
-3. Vai nella scheda **Actions** → "Build APK" parte da sola (circa 5-8 minuti).
-   Se non parte: Actions → Build APK → Run workflow.
-4. A build finita, apri **Releases** (colonna destra del repo) e scarica `app-release.apk`
-   direttamente dal telefono, oppure scaricalo da Actions → Artifacts.
-5. Installa l'APK (consenti "installa app sconosciute" per il browser).
+1. Carica il progetto su GitHub.
+2. La build parte automaticamente su push o pull request verso `main`. Per avviarla a mano, vai su **Actions** → **Build APK** → **Run workflow**.
+3. A build finita, apri la run in **Actions** e scarica l'artifact `app-release-apk` contenente `app-release.apk`.
+4. Installa l'APK (consenti "installa app sconosciute" per il browser).
 
-Se la build fallisce, copia l'errore dal log (step "Build debug APK") e mandamelo.
+Se la build fallisce, copia l'errore dal log (step "Build release APK") e mandamelo.
 
 ## Aggiornamento (v1.1)
 Questa versione è firmata con una chiave fissa (inclusa nel progetto): da ora gli aggiornamenti si installano
