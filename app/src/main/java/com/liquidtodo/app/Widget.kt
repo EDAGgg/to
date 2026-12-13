@@ -1,6 +1,7 @@
 package com.liquidtodo.app
 
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.LinearGradient
@@ -16,9 +17,8 @@ import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.Image
 import androidx.glance.ImageProvider
+import androidx.glance.LocalContext
 import androidx.glance.LocalSize
-import androidx.glance.action.ActionParameters
-import androidx.glance.action.actionParametersOf
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
@@ -187,8 +187,6 @@ object GlassRenderer {
 
 // ---------- Widget Glance ----------
 
-val TaskKey = ActionParameters.Key<String>("taskId")
-
 class TodoWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Exact
 
@@ -245,7 +243,8 @@ fun WidgetBody(cfg: WCfg, d: Data) {
         }
     }
     val firstPending = allRows.firstOrNull { !it.done }
-    val open = actionStartActivity<MainActivity>()
+    val context = LocalContext.current
+    val open = actionStartActivity(Intent(context, MainActivity::class.java))
     val tiny = size.height < 96.dp || size.width < 120.dp
 
     Box(GlanceModifier.fillMaxSize().cornerRadius(cfg.radius.dp).background(ColorProvider(cfg.fillColor()))) {
@@ -345,9 +344,10 @@ private fun RowView(row: WRow, cfg: WCfg, fg: Color, dim: Color) {
 private fun TaskItem(r: TRow, cfg: WCfg, fg: Color, dim: Color) {
     val col = Color(r.section.color)
     val ts = cfg.textScale
+    val context = LocalContext.current
     Row(
         GlanceModifier.fillMaxWidth().padding(vertical = 3.dp)
-            .clickable(actionStartActivity<ToggleActivity>(actionParametersOf(TaskKey to r.task.id))),
+            .clickable(actionStartActivity(Intent(context, ToggleActivity::class.java).putExtra("taskId", r.task.id))),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
